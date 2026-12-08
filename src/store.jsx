@@ -22,8 +22,8 @@ function initState() {
     spots,
     bookings,
     user: saved?.user || {
-      name: 'Жалғас',
-      plate: '777 ORN 02',
+      name: 'Bakhram Bibinur',
+      plate: '017BIB17',
       subscribedAt: Date.now() - 2 * DAY, // триал начат 2 дня назад
       plan: 'trial',
     },
