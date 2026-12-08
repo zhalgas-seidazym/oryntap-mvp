@@ -4,6 +4,8 @@ import { PARKINGS, PRICING, SERVICES, getParking, initSpots } from './data';
 const Ctx = createContext(null);
 const LS_KEY = 'oryntap-mvp-v1';
 const DAY = 86400000;
+// Имя и номер всегда берутся из кода (не из localStorage), чтобы у всех были актуальные данные.
+const USER_IDENTITY = { name: 'Bakhram Bibinur', plate: '017BIB17' };
 
 function loadSaved() {
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || null; } catch { return null; }
@@ -21,11 +23,11 @@ function initState() {
   return {
     spots,
     bookings,
-    user: saved?.user || {
-      name: 'Bakhram Bibinur',
-      plate: '017BIB17',
+    user: {
       subscribedAt: Date.now() - 2 * DAY, // триал начат 2 дня назад
       plan: 'trial',
+      ...saved?.user, // тариф и дата подписки сохраняются в localStorage
+      ...USER_IDENTITY, // имя и номер — всегда из кода
     },
   };
 }
