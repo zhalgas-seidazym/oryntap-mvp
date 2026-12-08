@@ -5,7 +5,7 @@ const Ctx = createContext(null);
 const LS_KEY = 'oryntap-mvp-v1';
 const DAY = 86400000;
 // Имя и номер всегда берутся из кода (не из localStorage), чтобы у всех были актуальные данные.
-const USER_IDENTITY = { name: 'Bakhram Bibinur', plate: '017BIB17' };
+const USER_IDENTITY = { name: 'Bakhram Bibinur', plate: '017 BIB 17' };
 
 function loadSaved() {
   try { return JSON.parse(localStorage.getItem(LS_KEY)) || null; } catch { return null; }
